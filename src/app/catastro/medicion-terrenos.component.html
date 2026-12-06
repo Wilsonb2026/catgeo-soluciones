@@ -1,0 +1,417 @@
+<StackLayout marginTop="16">
+
+    <Label text="MEDICIÓN DE TERRENOS"
+        backgroundColor="#0D47A1"
+        color="white"
+        fontSize="20"
+        fontWeight="bold"
+        textAlignment="center"
+        padding="12"
+        borderRadius="5">
+    </Label>
+
+    <StackLayout *ngIf="!parcelaSeleccionada">
+
+        <TextField
+            [(ngModel)]="busquedaParcela"
+            hint="Buscar clave o propietario"
+            borderWidth="1"
+            borderColor="#1565C0"
+            borderRadius="5"
+            padding="10"
+            marginTop="10">
+        </TextField>
+
+        <Button text="BUSCAR PARCELAS"
+            (tap)="cargarParcelas()"
+            backgroundColor="#1565C0"
+            color="white"
+            borderRadius="5">
+        </Button>
+
+        <Label text="PARCELAS REGISTRADAS"
+            fontWeight="bold"
+            fontSize="16"
+            marginTop="10"
+            marginBottom="10">
+        </Label>
+
+        <Label *ngIf="parcelasRegistradas.length === 0"
+            text="No hay parcelas para mostrar."
+            textWrap="true">
+        </Label>
+
+        <Label *ngIf="mensaje"
+            [text]="mensaje"
+            color="#B3261E"
+            textWrap="true">
+        </Label>
+
+        <StackLayout
+            *ngFor="let parcela of parcelasRegistradas"
+            backgroundColor="#E3F2FD"
+            borderWidth="1"
+            borderColor="#1565C0"
+            borderRadius="5"
+            padding="10"
+            marginBottom="10">
+
+            <Label
+                [text]="'Clave catastral: ' + parcela.clave_catastral"
+                fontWeight="bold"
+                fontSize="16"
+                color="#0D47A1">
+            </Label>
+
+            <Label
+                [text]="'Propietario: ' + parcela.propietario"
+                color="#0D47A1"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Área registrada: ' + parcela.area + ' ' + parcela.unidad"
+                color="#0D47A1"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Tipo de predio: ' + (parcela.tipo_predio || 'Sin registrar')"
+                color="#0D47A1">
+            </Label>
+
+            <Button text="MEDIR TERRENO"
+                (tap)="seleccionarParcela(parcela)"
+                backgroundColor="#2E7D32"
+                color="white"
+                borderRadius="5">
+            </Button>
+
+        </StackLayout>
+
+    </StackLayout>
+
+    <StackLayout *ngIf="parcelaSeleccionada">
+
+        <Button text="VOLVER AL LISTADO"
+            (tap)="volverListado()"
+            backgroundColor="#607D8B"
+            color="white">
+        </Button>
+
+        <StackLayout
+            backgroundColor="#E3F2FD"
+            borderRadius="5"
+            padding="12"
+            marginBottom="10">
+
+            <Label
+                [text]="'Clave catastral: ' + parcelaSeleccionada.clave_catastral"
+                color="#0D47A1"
+                fontSize="18"
+                fontWeight="bold">
+            </Label>
+
+            <Label
+                [text]="'Propietario: ' + parcelaSeleccionada.propietario"
+                color="#0D47A1"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Área registrada: ' + parcelaSeleccionada.area + ' ' + parcelaSeleccionada.unidad"
+                color="#0D47A1"
+                textWrap="true">
+            </Label>
+
+        </StackLayout>
+
+        <Label text="INGRESO DE VÉRTICES"
+            backgroundColor="#1565C0"
+            color="white"
+            fontWeight="bold"
+            textAlignment="center"
+            padding="10">
+        </Label>
+
+        <Label
+            text="Ingresa los vértices en orden alrededor del terreno."
+            textWrap="true"
+            marginBottom="8">
+        </Label>
+
+        <Label text="Este (X)"></Label>
+
+        <TextField #campoEste
+            [(ngModel)]="este"
+            hint="500000.00"
+            keyboardType="decimal">
+        </TextField>
+
+        <Label text="Norte (Y)"></Label>
+
+        <TextField
+            [(ngModel)]="norte"
+            hint="1600000.00"
+            keyboardType="decimal">
+        </TextField>
+
+        <Button text="AGREGAR VÉRTICE"
+            (tap)="agregarVertice()"
+            backgroundColor="#1565C0"
+            color="white">
+        </Button>
+
+    <GridLayout *ngFor="let vertice of vertices; index as i" columns="*, auto">
+        <Label col="0" verticalAlignment="center" textWrap="true"
+            [text]="(i + 1) + '. Este ' + vertice.este + ' · Norte ' + vertice.norte"></Label>
+        <Button col="1" text="Quitar" [accessibilityLabel]="'Quitar vértice ' + (i + 1)"
+            (tap)="quitarVertice(i)"></Button>
+    </GridLayout>
+
+    <Button text="Calcular área y perímetro" (tap)="calcular()"></Button>
+<Button
+    *ngIf="resultado"
+    text="GUARDAR LEVANTAMIENTO"
+    (tap)="guardarLevantamiento()"
+    backgroundColor="#2E7D32"
+    color="white"
+    fontWeight="bold"
+    borderRadius="5"
+    marginTop="10">
+</Button>
+    <Label *ngIf="mensaje" [text]="mensaje" color="#B3261E" textWrap="true"></Label>
+
+<StackLayout *ngIf="resultado" marginTop="8">
+
+    <Label text="RESULTADOS DE MEDICIÓN"
+        backgroundColor="#1565C0"
+        color="white"
+        fontWeight="bold"
+        textAlignment="center"
+        padding="12"
+        borderRadius="5">
+    </Label>
+
+    <Label
+        [text]="'Área: ' + (resultado.area | number:'1.2-2') + ' m²'"
+        fontWeight="bold"
+        padding="5">
+    </Label>
+
+    <Label
+        [text]="'Varas cuadradas: ' + (resultado.area / 0.698896 | number:'1.2-2') + ' v²'"
+        padding="5">
+    </Label>
+
+    <Label
+        [text]="'Manzanas: ' + (resultado.area / 6988.96 | number:'1.4-4') + ' Mz'"
+        padding="5">
+    </Label>
+
+    <Label
+        [text]="'Hectáreas: ' + (resultado.area / 10000 | number:'1.4-4') + ' ha'"
+        padding="5">
+    </Label>
+
+    <Label
+        [text]="'Perímetro: ' + (resultado.perimetro | number:'1.2-2') + ' m'"
+        fontWeight="bold"
+        padding="5">
+    </Label>
+
+    <Label text="CUADRO DE DERROTERO"
+        backgroundColor="#0D47A1"
+        color="white"
+        fontWeight="bold"
+        textAlignment="center"
+        padding="12"
+        marginTop="15"
+        borderRadius="5">
+    </Label>
+
+    <GridLayout columns="*,*,*,2*" rows="auto"
+        backgroundColor="#607D8B"
+        padding="8">
+
+        <Label col="0" text="LADO"
+            color="white" fontSize="11">
+        </Label>
+
+        <Label col="1" text="DIST. (m)"
+            color="white" fontSize="11">
+        </Label>
+
+        <Label col="2" text="AZIMUT"
+            color="white" fontSize="11">
+        </Label>
+
+        <Label col="3" text="RUMBO"
+            color="white" fontSize="11">
+        </Label>
+
+    </GridLayout>
+
+    <GridLayout
+        *ngFor="let lado of derrotero"
+        columns="*,*,*,2*"
+        rows="auto"
+        backgroundColor="#E3F2FD"
+        padding="8"
+        marginBottom="2">
+
+        <Label col="0"
+            [text]="lado.desde + '-' + lado.hasta"
+            color="#0D47A1"
+            fontSize="12">
+        </Label>
+
+        <Label col="1"
+            [text]="lado.distancia | number:'1.2-2'"
+            color="#0D47A1"
+            fontSize="12">
+        </Label>
+
+        <Label col="2"
+            [text]="(lado.azimut | number:'1.2-2') + '°'"
+            color="#0D47A1"
+            fontSize="12">
+        </Label>
+
+        <Label col="3"
+            [text]="lado.rumbo"
+            color="#0D47A1"
+            fontSize="12"
+            textWrap="true">
+        </Label>
+
+    </GridLayout>
+    <StackLayout
+    marginTop="20"
+    padding="10"
+    backgroundColor="#FFFFFF"
+    visibility="visible">
+    <Label
+    text="PRUEBA DE COLINDANCIAS"
+    color="#000000"
+    fontSize="20"
+    fontWeight="bold"
+    height="50">
+    </Label>
+    <Label
+        text="COLINDANCIAS DEL TERRENO"
+        backgroundColor="#6A1B9A"
+        color="white"
+        fontSize="18"
+        fontWeight="bold"
+        textAlignment="center"
+        padding="12"
+        borderRadius="5">
+    </Label>
+
+    <Label
+        text="Nombre del colindante"
+        fontWeight="bold"
+        marginTop="15">
+    </Label>
+
+    <TextField
+        [(ngModel)]="nombreColindante"
+        hint="Nombre completo o referencia">
+    </TextField>
+
+    <Label
+        text="Tipo de colindante"
+        fontWeight="bold">
+    </Label>
+
+    <TextField
+        [(ngModel)]="tipoColindante"
+        hint="Propietario, calle, río, etc.">
+    </TextField>
+
+    <Label
+        text="SELECCIONE LOS LINDEROS"
+        fontWeight="bold"
+        marginTop="15">
+    </Label>
+
+    <StackLayout
+        *ngFor="let lado of colindancias; index as i"
+        marginBottom="5">
+
+        <Button
+            [text]="'Lindero ' + lado.desde + ' - ' + lado.hasta"
+            [backgroundColor]="linderoSeleccionado(i) ? '#2E7D32' : '#757575'"
+            color="white"
+            fontWeight="bold"
+            borderRadius="5"
+            (tap)="seleccionarLindero(i)">
+        </Button>
+
+        <Label
+            [text]="'Distancia: ' + (lado.distancia | number:'1.2-2') + ' m'"
+            fontSize="13">
+        </Label>
+
+        <Label
+            *ngIf="lado.colindante"
+            [text]="'Colindante: ' + lado.colindante"
+            color="#2E7D32"
+            fontWeight="bold"
+            textWrap="true">
+        </Label>
+
+    </StackLayout>
+
+    <Label
+        [text]="'Linderos seleccionados: ' + linderosSeleccionados.length"
+        fontWeight="bold"
+        color="#2E7D32">
+    </Label>
+
+    <TextField
+        [(ngModel)]="observacionesColindante"
+        hint="Observaciones">
+    </TextField>
+
+    <Button
+        text="AGREGAR COLINDANTE"
+        (tap)="agregarColindante()"
+        backgroundColor="#6A1B9A"
+        color="white"
+        fontWeight="bold"
+        borderRadius="5"
+        marginTop="10">
+    </Button>
+
+</StackLayout>
+    <Label text="PLANO DEL TERRENO"
+        backgroundColor="#0D47A1"
+        color="white"
+        fontSize="18"
+        fontWeight="bold"
+        textAlignment="center"
+        padding="12"
+        marginTop="15"
+        borderRadius="5">
+    </Label>
+
+    <Label
+    [text]="'Contenido del plano: ' + planoHtml.length"
+    color="#2E7D32"
+    fontWeight="bold"
+    textAlignment="center"
+    height="40">
+    </Label>
+    <WebView
+    *ngIf="planoHtml.length > 0"
+    [src]="planoHtml"
+    height="400"
+    backgroundColor="white"
+    marginTop="10">
+    </WebView>
+
+        </StackLayout>
+    </StackLayout>
+</StackLayout>

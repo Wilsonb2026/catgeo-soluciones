@@ -1,0 +1,292 @@
+
+<header class="encabezado">
+  <img src="logo_catgeo.png" alt="CATGEO">
+  <div>
+    <h1>CATGEO SOLUCIONES</h1>
+    <p>Sistema de Gestión Catastral</p>
+  </div>
+</header>
+
+<div class="contenedor">
+
+  <aside class="menu">
+    <h3>MENÚ PRINCIPAL</h3>
+
+    <button (click)="volverInicio()">
+      Inicio
+    </button>
+
+    @for (modulo of modulos; track modulo) {
+      <button (click)="abrirModulo(modulo)"
+        [class.activo]="moduloSeleccionado === modulo">
+        {{ modulo }}
+      </button>
+    }
+  </aside>
+
+  <main class="contenido">
+
+    @if (moduloSeleccionado === '') {
+
+      <img class="logo-principal"
+        src="logo_catgeo.png" alt="CATGEO">
+
+      <h2>SISTEMA DE GESTIÓN CATASTRAL</h2>
+
+      <p>Bienvenido a la plataforma web de CATGEO SOLUCIONES.</p>
+
+      <h3 class="titulo-modulos">MÓDULOS DEL SISTEMA</h3>
+
+      <div class="modulos">
+        @for (modulo of modulos; track modulo) {
+          <button (click)="abrirModulo(modulo)">
+            {{ modulo }}
+          </button>
+        }
+      </div>
+
+    } @else {
+
+      <h2 class="titulo-modulos">
+        {{ moduloSeleccionado }}
+      </h2>
+
+      
+@if (moduloSeleccionado === 'Medición de terrenos') {
+
+  <div class="medicion-grid">
+
+    <section class="panel-medicion">
+
+      <h3>COORDENADAS UTM</h3>
+
+      
+<div class="coordenadas">
+
+  <div>
+    <label>Este (X)</label>
+    <input type="text"
+      [(ngModel)]="este">
+  </div>
+
+  <div>
+    <label>Norte (Y)</label>
+    <input type="text"
+      [(ngModel)]="norte"
+      (keyup.enter)="agregarVertice()">
+  </div>
+
+</div>
+
+<button class="boton-verde"
+        (click)="agregarVertice()">
+        AGREGAR VÉRTICE
+      </button>
+
+      <h3>VÉRTICES REGISTRADOS</h3>
+
+      <table class="tabla-topografica">
+
+        <thead>
+          <tr>
+            <th>Punto</th>
+            <th>Este (X)</th>
+            <th>Norte (Y)</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (v of vertices; track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ v.este.toFixed(2) }}</td>
+              <td>{{ v.norte.toFixed(2) }}</td>
+              <td>
+                <button class="boton-rojo"
+                  (click)="quitarVertice($index)">
+                  Quitar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+
+      <p>Total de vértices: {{ vertices.length }}</p>
+
+      <button class="boton-azul"
+        (click)="calcular()">
+        CALCULAR TERRENO
+      </button>
+
+      <button class="boton-gris"
+        (click)="limpiarMedicion()">
+        LIMPIAR
+      </button>
+
+      @if (mensaje) {
+        <p class="mensaje-error">{{ mensaje }}</p>
+      }
+
+    </section>
+
+    <section class="panel-medicion">
+
+      <h3>PLANO TOPOGRÁFICO</h3>
+
+      @if (resultado) {
+
+        <svg class="plano"
+          viewBox="0 0 500 450">
+
+          <polygon
+            [attr.points]="poligono"
+            fill="#d3d3d3"
+            stroke="black"
+            stroke-width="2">
+          </polygon>
+
+          @for (p of puntosPlano; track $index) {
+
+            <svg:circle
+              [attr.cx]="p.x"
+              [attr.cy]="p.y"
+              r="4"
+              fill="black">
+            </svg:circle>
+
+            <svg:text
+              [attr.x]="p.x + 8"
+              [attr.y]="p.y - 8"
+              font-size="13"
+              font-weight="bold">
+              P{{ $index + 1 }}
+            </svg:text>
+
+          }
+
+          <svg:text x="30" y="20"
+            font-weight="bold">N</svg:text>
+
+          <line x1="35" y1="70"
+            x2="35" y2="30"
+            stroke="black"
+            stroke-width="2">
+          </line>
+
+          <polygon points="35,25 28,40 42,40"
+            fill="black">
+          </polygon>
+
+        </svg>
+
+      } @else {
+
+        <p class="plano-vacio">
+          Agrega los vértices y calcula el terreno
+          para visualizar el plano.
+        </p>
+
+      }
+
+    </section>
+
+  </div>
+
+  @if (resultado; as r) {
+
+    <h3 class="titulo-modulos">
+      RESULTADOS DEL LEVANTAMIENTO
+    </h3>
+
+    <div class="resultados-topograficos">
+
+      <div>
+        <span>Área en metros cuadrados</span>
+        <strong>{{ r.area.toFixed(2) }} m²</strong>
+      </div>
+
+      <div>
+        <span>Área en varas cuadradas</span>
+        <strong>{{ r.varasCuadradas.toFixed(2) }} v²</strong>
+      </div>
+
+      <div>
+        <span>Área en manzanas</span>
+        <strong>{{ r.manzanas.toFixed(4) }} Mz</strong>
+      </div>
+
+      <div>
+        <span>Área en hectáreas</span>
+        <strong>{{ r.hectareas.toFixed(4) }} ha</strong>
+      </div>
+
+      <div>
+        <span>Perímetro</span>
+        <strong>{{ r.perimetro.toFixed(2) }} m</strong>
+      </div>
+
+    </div>
+
+    <h3 class="titulo-modulos">
+      DERROTERO TOPOGRÁFICO
+    </h3>
+
+    <table class="tabla-topografica">
+
+      <thead>
+        <tr>
+          <th>Desde</th>
+          <th>Hasta</th>
+          <th>Distancia (m)</th>
+          <th>Azimut</th>
+          <th>Rumbo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (lado of r.derrotero; track $index) {
+
+          <tr>
+            <td>{{ lado.desde }}</td>
+            <td>{{ lado.hasta }}</td>
+            <td>{{ lado.distancia.toFixed(2) }}</td>
+            <td>{{ lado.azimut.toFixed(2) }}°</td>
+            <td>{{ lado.rumbo }}</td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  }
+
+} @else {
+
+  <p>Módulo en proceso de integración.</p>
+
+}
+<input type="text"
+  [(ngModel)]="este">
+
+      <button class="boton-volver"
+        (click)="volverInicio()">
+        Volver al inicio
+      </button>
+
+    }
+
+  </main>
+
+</div>
+
+<footer>
+  CATGEO SOLUCIONES | Honduras
+</footer>
+
+<router-outlet></router-outlet>

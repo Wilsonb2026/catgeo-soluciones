@@ -1,0 +1,27 @@
+// Import common styles
+@import 'app-common';
+
+// Estilos personalizados de CATGEO para Android
+
+ActionBar {
+    background-color: #105A94;
+    color: #FFFFFF;
+}
+
+.catgeo-titulo {
+    background-color: #105A94;
+    color: #FFFFFF;
+    font-size: 20;
+    font-weight: bold;
+    border-radius: 5;
+    padding: 15;
+    text-align: center;
+}
+
+.catgeo-boton {
+    background-color: #26A329;
+    color: #FFFFFF;
+    border-radius: 8;
+    font-weight: bold;
+    padding: 12;
+}
