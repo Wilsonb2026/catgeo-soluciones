@@ -685,29 +685,29 @@ proyección hacia la implementación de un sistema profesional
 de gestión catastral y topográfica.
 
 
-
 \---
-
 
 
 CATGEO SOLUCIONES
 
 
-
 Tecnología aplicada al catastro y la topografía.
 
 
+## Actividad del módulo 2
 
+En Android, abre **Inicio** y toca **Buscar parcelas de práctica**.
+La pantalla usa datos ficticios para que puedas probar la actividad
+sin cargar registros catastrales reales.
 
-## Actividad del m├│dulo 2
+1. Busca por clave, municipio o estado. Si escribes un solo carácter,
+   la directiva de Angular mostrará un mensaje de validación.
+2. Toca una fila para abrir su detalle mediante `RouterExtensions`.
+3. Desliza el listado hacia abajo para agregar una parcela ficticia.
+   Verás un aviso breve de Android.
+4. Toca **Estado**, selecciona una categoría y comprueba el cambio en la lista.
+5. Toca dos veces **Limpiar** para borrar el filtro y ver la rotación del botón.
+6. Cierra y vuelve a abrir la app para ver la pantalla de arranque de CATGEO.
 
-En Android, abre Inicio y toca **Buscar parcelas de pr├íctica**. Esta pantalla usa datos ficticios durante la sesi├│n para poder evaluar la actividad sin cargar datos catastrales reales.
-
-1. Busca por clave, municipio o estado. Con un solo car├ícter, la directiva Angular muestra el mensaje de validaci├│n.
-2. Toca una fila para abrir su detalle con RouterExtensions.
-3. Desliza el listado hacia abajo para agregar una parcela ficticia. Aparecer├í un aviso breve de Android.
-4. Toca **Estado**, selecciona una categor├¡a y comprueba el cambio en el listado.
-5. Toca dos veces **Limpiar** para borrar el filtro y ver la rotaci├│n del bot├│n.
-6. Cierra y vuelve a iniciar la app para comprobar la pantalla de arranque de CATGEO.
-
-Desde la carpeta principal, ejecuta `npm ci` y `ns run android` con un dispositivo o emulador Android conectado.
+Desde la carpeta principal, ejecuta `npm ci` y luego `ns run android`
+con un dispositivo o emulador Android conectado.
