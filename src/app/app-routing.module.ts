@@ -29,6 +29,10 @@ const routes: Routes = [
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },
   {
+    path: 'actividad',
+    loadChildren: () => import('./actividad/actividad.routes').then(m => m.actividadRoutes),
+  },
+  {
     path: 'catastro',
     loadChildren: () => import('~/app/catastro/catastro.module').then((m) => m.CatastroModule),
   },

@@ -698,3 +698,16 @@ Tecnología aplicada al catastro y la topografía.
 
 
 
+
+## Actividad del m├│dulo 2
+
+En Android, abre Inicio y toca **Buscar parcelas de pr├íctica**. Esta pantalla usa datos ficticios durante la sesi├│n para poder evaluar la actividad sin cargar datos catastrales reales.
+
+1. Busca por clave, municipio o estado. Con un solo car├ícter, la directiva Angular muestra el mensaje de validaci├│n.
+2. Toca una fila para abrir su detalle con RouterExtensions.
+3. Desliza el listado hacia abajo para agregar una parcela ficticia. Aparecer├í un aviso breve de Android.
+4. Toca **Estado**, selecciona una categor├¡a y comprueba el cambio en el listado.
+5. Toca dos veces **Limpiar** para borrar el filtro y ver la rotaci├│n del bot├│n.
+6. Cierra y vuelve a iniciar la app para comprobar la pantalla de arranque de CATGEO.
+
+Desde la carpeta principal, ejecuta `npm ci` y `ns run android` con un dispositivo o emulador Android conectado.
