@@ -1,6 +1,8 @@
 <ActionBar title="SISTEMA DE GESTION CATASTRAL"></ActionBar>
 
-<ScrollView>
+<GridLayout rows="*">
+
+<ScrollView *ngIf="moduloSeleccionado !== 'Consulta catastral'">
 <StackLayout class="p-20">
 <Button text="Volver a Inicio" [nsRouterLink]="['/home']"></Button>
     <Image
@@ -270,102 +272,9 @@
     </Button>
 
   </StackLayout>
-<StackLayout *ngIf="moduloSeleccionado === 'Consulta catastral'">
 
-    <Label
-    text="CONSULTA CATASTRAL"
-    backgroundColor="#2E7D32"
-    color="white"
-    fontSize="20"
-    fontWeight="bold"
-    textAlignment="center"
-    textWrap="true"
-    padding="15"
-    marginTop="10"
-    marginBottom="15"
-    borderRadius="5">
-    </Label>
-
-    <TextField
-        hint="Clave catastral o propietario"
-        [(ngModel)]="busqueda">
-    </TextField>
-
-    <Button text="Buscar parcela"
-        (tap)="buscarParcelas()"
-        backgroundColor="#2196F3"
-        color="white">
-    </Button>
-
-    <StackLayout *ngFor="let parcela of resultados"
-        marginTop="15"
-        padding="10"
-        borderWidth="1"
-        borderColor="#CCCCCC">
-
-        <Label [text]="'Clave: ' + parcela.clave_catastral">
-        </Label>
-        <Label
-        [text]="'Tipo de predio: ' + (parcela.tipo_predio || parcela.Tipo_Predio || 'Sin clasificar')"
-        fontWeight="bold"
-        color="#1565C0">
-        </Label>
-        <Label [text]="'Propietario: ' + parcela.propietario">
-        </Label>
-
-        <Label [text]="'Departamento: ' + parcela.departamento">
-        </Label>
-
-        <Label [text]="'Municipio: ' + parcela.municipio">
-        </Label>
-
-        <Label [text]="'Aldea: ' + parcela.aldea">
-        </Label>
-
-        <Label [text]="'Área: ' + parcela.area + ' ' + parcela.unidad">
-        </Label>
-
-        <Label [text]="'Coord. X (Este): ' + (parcela.coord_x || 'Sin registrar')"
-        fontWeight="bold"
-        textWrap="true">
-        </Label>
-
-<Label
-    [text]="'Coord. Y (Norte): ' + (parcela.coord_y || 'Sin registrar')"
-    fontWeight="bold"
-    textWrap="true">
-</Label>
-<Button
-    text="Editar parcela"
-    (tap)="editarParcela(parcela)"
-    backgroundColor="#F39C12"
-    color="white">
-</Button>
-
-<Button
-    text="Cambio de propietario"
-    (tap)="abrirCambioPropietario(parcela)"
-    backgroundColor="#6A1B9A"
-    color="white">
-</Button>
-<Button
-    text="Cambio de clave catastral"
-    (tap)="abrirCambioClave(parcela)"
-    backgroundColor="#00838F"
-    color="white">
-</Button>
-<Button
-    text="Ver historial catastral"
-    (tap)="abrirHistorialCatastral(parcela)"
-    backgroundColor="#2E7D32"
-    color="white">
-</Button>
-
-    </StackLayout>
-
-</StackLayout>
-<StackLayout *ngIf="moduloSeleccionado === 'Cambio de propietario'">
-
+  <StackLayout *ngIf="moduloSeleccionado === 'Cambio de propietario'">
+    
     <Label
         text="CAMBIO DE PROPIETARIO"
         color="#6A1B9A"
@@ -792,3 +701,135 @@
 </StackLayout>
 </StackLayout>
 </ScrollView>
+<GridLayout
+    *ngIf="moduloSeleccionado === 'Consulta catastral'"
+    rows="auto,auto,auto,auto,*"
+    padding="15">
+    <Button row="0"
+    text="VOLVER AL MENÚ"
+    (tap)="abrirModulo('')"
+    backgroundColor="#757575"
+    color="white">
+    </Button>
+
+    <Label row="1"
+    text="CONSULTA CATASTRAL"
+    backgroundColor="#2E7D32"
+    color="white"
+    fontSize="20"
+    fontWeight="bold"
+    textAlignment="center"
+    textWrap="true"
+    padding="15"
+    marginTop="10"
+    marginBottom="15"
+    borderRadius="5">
+    </Label>
+
+    <TextField row="2"
+    hint="Clave catastral o propietario"
+    [(ngModel)]="busqueda">
+    </TextField>
+
+    <Button row="3"
+    text="Buscar parcela"
+    (tap)="buscarParcelas()"
+    backgroundColor="#2196F3"
+    color="white">
+</Button>
+
+<PullToRefresh row="4"
+    marginTop="15"
+    (refresh)="actualizarListado($event)">
+
+    <ListView [items]="resultados">
+
+    <ng-template let-parcela="item">
+
+        <FlexboxLayout
+            flexDirection="column"
+            padding="10"
+            borderWidth="1"
+            borderColor="#CCCCCC">
+        
+<Label
+    [text]="'Clave: ' + parcela.clave_catastral"
+    color="#1565C0"
+    fontWeight="bold"
+    fontSize="16"
+    (tap)="abrirDetalleParcela(parcela)">
+    </Label>
+
+<Button
+    text="VER DETALLE CATASTRAL"
+    (tap)="abrirDetalleParcela(parcela)"
+    backgroundColor="#1565C0"
+    color="white"
+    fontWeight="bold"
+    marginTop="10">
+</Button>
+
+        <Label
+        [text]="'Tipo de predio: ' + (parcela.tipo_predio || parcela.Tipo_Predio || 'Sin clasificar')"
+        fontWeight="bold"
+        color="#1565C0">
+        </Label>
+        <Label [text]="'Propietario: ' + parcela.propietario">
+        </Label>
+
+        <Label [text]="'Departamento: ' + parcela.departamento">
+        </Label>
+
+        <Label [text]="'Municipio: ' + parcela.municipio">
+        </Label>
+
+        <Label [text]="'Aldea: ' + parcela.aldea">
+        </Label>
+
+        <Label [text]="'Área: ' + parcela.area + ' ' + parcela.unidad">
+        </Label>
+
+        <Label [text]="'Coord. X (Este): ' + (parcela.coord_x || 'Sin registrar')"
+        fontWeight="bold"
+        textWrap="true">
+        </Label>
+
+<Label
+    [text]="'Coord. Y (Norte): ' + (parcela.coord_y || 'Sin registrar')"
+    fontWeight="bold"
+    textWrap="true">
+</Label>
+<Button
+    text="Editar parcela"
+    (tap)="editarParcela(parcela)"
+    backgroundColor="#F39C12"
+    color="white">
+</Button>
+
+<Button
+    text="Cambio de propietario"
+    (tap)="abrirCambioPropietario(parcela)"
+    backgroundColor="#6A1B9A"
+    color="white">
+</Button>
+<Button
+    text="Cambio de clave catastral"
+    (tap)="abrirCambioClave(parcela)"
+    backgroundColor="#00838F"
+    color="white">
+</Button>
+<Button
+    text="Ver historial catastral"
+    (tap)="abrirHistorialCatastral(parcela)"
+    backgroundColor="#2E7D32"
+    color="white">
+</Button>
+
+        </FlexboxLayout>
+
+    </ng-template>
+
+</ListView>
+</PullToRefresh>
+</GridLayout>
+</GridLayout>

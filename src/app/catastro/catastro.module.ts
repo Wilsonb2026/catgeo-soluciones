@@ -1,3 +1,4 @@
+
 import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 
 import {
@@ -7,9 +8,12 @@ import {
 
 import { CatastroRoutingModule } from './catastro-routing.module';
 import { CatastroComponent } from './catastro.component';
-
 import { MedicionTerrenosComponent } from './medicion-terrenos.component';
+import { registerElement } from '@nativescript/angular';
 
+import { PullToRefresh } from '@nativescript-community/ui-pulltorefresh';
+
+registerElement('PullToRefresh', () => PullToRefresh);
 @NgModule({
     imports: [
         NativeScriptCommonModule,

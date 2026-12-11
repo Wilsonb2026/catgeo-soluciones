@@ -1,13 +1,41 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
 
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
-</ActionBar>
+<ActionBar title="CONFIGURACION"></ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="p-20">
+
+    <Label text="PERFIL DE USUARIO"
+        backgroundColor="#1565C0"
+        color="white"
+        fontSize="18"
+        textAlignment="center"
+        padding="12">
+    </Label>
+
+    <Label text="Nombre de usuario"
+        marginTop="20"
+        fontWeight="bold">
+    </Label>
+
+    <TextField
+        #campoUsuario
+        [text]="usuario"
+        hint="Ingrese su nombre">
+    </TextField>
+
+    <Button text="GUARDAR USUARIO"
+        backgroundColor="#249B40"
+        color="white"
+        (tap)="guardarUsuario()">
+    </Button>
+
+    <Label [text]="mensaje"
+        color="green"
+        textAlignment="center"
+        textWrap="true">
+    </Label>
+
+    <Button text="VOLVER AL INICIO"
+        [nsRouterLink]="['/home']">
+    </Button>
+
+</StackLayout>

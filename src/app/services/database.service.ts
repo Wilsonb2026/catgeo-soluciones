@@ -9,6 +9,51 @@ export class DatabaseService {
   private db: any;
   private inicializacion?: Promise<void>;
 
+private async crearTablaFavoritos(): Promise<void> {
+    await this.inicializarBaseDatos();
+
+    await this.db.execute(`
+        CREATE TABLE IF NOT EXISTS favoritos (
+            id INTEGER PRIMARY KEY,
+            clave TEXT NOT NULL,
+            municipio TEXT NOT NULL,
+            area REAL NOT NULL
+        )
+    `);
+}
+
+async guardarFavorito(parcela: any): Promise<void> {
+    await this.crearTablaFavoritos();
+
+    await this.db.execute(`
+        INSERT OR REPLACE INTO favoritos
+        (id, clave, municipio, area)
+        VALUES (?, ?, ?, ?)
+    `, [
+        parcela.id,
+        parcela.clave,
+        parcela.municipio,
+        parcela.area
+    ]);
+}
+
+async obtenerFavoritos(): Promise<any[]> {
+    await this.crearTablaFavoritos();
+
+    return await this.db.select(`
+        SELECT * FROM favoritos
+        ORDER BY clave
+    `);
+}
+async eliminarFavorito(id: number): Promise<void> {
+    await this.crearTablaFavoritos();
+
+    await this.db.execute(
+        'DELETE FROM favoritos WHERE id = ?',
+        [id]
+    );
+}
+
   inicializarBaseDatos(): Promise<void> {
     if (!this.inicializacion) {
       this.inicializacion = this.crearTablas()

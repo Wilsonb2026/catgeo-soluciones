@@ -1,0 +1,122 @@
+
+<ActionBar title="DETALLE CATASTRAL">
+</ActionBar>
+
+<ScrollView>
+    <StackLayout padding="15" backgroundColor="#F5F5F5">
+
+        <Image src="~/images/logo_catgeo.png"
+            width="110"
+            height="110"
+            stretch="aspectFit">
+        </Image>
+
+        <Label
+            text="FICHA CATASTRAL"
+            backgroundColor="#1565C0"
+            color="white"
+            fontSize="20"
+            fontWeight="bold"
+            textAlignment="center"
+            padding="15"
+            borderRadius="5">
+        </Label>
+
+        <StackLayout
+            backgroundColor="white"
+            padding="15"
+            marginTop="15"
+            borderRadius="5">
+
+            <Label
+                text="IDENTIFICACIÓN DEL PREDIO"
+                color="#1565C0"
+                fontWeight="bold"
+                fontSize="16"
+                marginBottom="10">
+            </Label>
+
+            <Label
+                [text]="'Clave catastral: ' + (parcela.clave_catastral || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Tipo de predio: ' + (parcela.tipo_predio || parcela.Tipo_Predio || 'Sin registrar')">
+            </Label>
+
+            <Label
+                text="PROPIETARIO"
+                color="#2E7D32"
+                fontWeight="bold"
+                fontSize="16"
+                marginTop="20"
+                marginBottom="10">
+            </Label>
+
+            <Label
+                [text]="parcela.propietario || 'Sin registrar'"
+                textWrap="true">
+            </Label>
+
+            <Label
+                text="UBICACIÓN GEOGRÁFICA"
+                color="#1565C0"
+                fontWeight="bold"
+                fontSize="16"
+                marginTop="20"
+                marginBottom="10">
+            </Label>
+
+            <Label
+                [text]="'Departamento: ' + (parcela.departamento || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Municipio: ' + (parcela.municipio || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Aldea: ' + (parcela.aldea || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+            <Label
+                text="INFORMACIÓN TOPOGRÁFICA"
+                color="#2E7D32"
+                fontWeight="bold"
+                fontSize="16"
+                marginTop="20"
+                marginBottom="10">
+            </Label>
+
+            <Label
+                [text]="'Área: ' + (parcela.area ?? 'Sin registrar') + ' ' + (parcela.unidad || '')">
+            </Label>
+
+            <Label
+                [text]="'Coordenada Este: ' + (parcela.coord_x || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+            <Label
+                [text]="'Coordenada Norte: ' + (parcela.coord_y || 'Sin registrar')"
+                textWrap="true">
+            </Label>
+
+        </StackLayout>
+
+        <Button
+            text="VOLVER A CONSULTA"
+            (tap)="volver()"
+            backgroundColor="#1565C0"
+            color="white"
+            fontWeight="bold"
+            marginTop="20"
+            borderRadius="5">
+        </Button>
+
+    </StackLayout>
+</ScrollView>

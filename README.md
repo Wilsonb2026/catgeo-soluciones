@@ -352,3 +352,44 @@ sin cargar registros catastrales reales.
 
 Desde la carpeta principal, ejecuta `npm ci` y luego `ns run android`
 con un dispositivo o emulador Android conectado.
+
+## Actividad del módulo 3
+
+CATGEO Soluciones incorpora consultas en línea,
+almacenamiento persistente y gestión del estado
+mediante Redux con NgRx Store.
+
+### Ejecutar el servidor
+
+Desde la carpeta servidor:
+
+```bash
+npm ci
+node index.js
+```
+
+En otra terminal, iniciar Ngrok:
+
+```bash
+ngrok http 3000
+```
+
+Configurar la dirección HTTPS de Ngrok en:
+
+src/app/services/parcelas-api.service.ts
+
+### Funcionalidades implementadas
+
+1. API REST desarrollada con Express.
+2. Búsqueda de parcelas por clave y municipio.
+3. Conexión HTTPS mediante Ngrok.
+4. Servicio HTTP independiente en Angular.
+5. Configuración persistente con ApplicationSettings.
+6. Edición y almacenamiento del nombre de usuario.
+7. Agregar y quitar parcelas favoritas.
+8. Listado de favoritos almacenados en SQLite.
+9. Acción Leer ahora mediante Redux.
+10. Listado reactivo de parcelas en revisión mediante
+    Store.select() de NgRx.
+
+La API utiliza datos ficticios para fines académicos.

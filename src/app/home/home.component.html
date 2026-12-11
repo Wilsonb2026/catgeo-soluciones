@@ -6,11 +6,56 @@
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
-
+<ScrollView>
 <StackLayout class="p-20">
     <Image src="~/images/logo_catgeo.png" width="150" height="150" stretch="aspectFit"></Image>
     <Label text="Bienvenido a CATGEO Soluciones" textWrap="true" fontSize="22" textAlignment="center"></Label>
     <Button text="Buscar Parcelas de Práctica" (tap)="abrirActividad()"></Button>
     <Button text="Gestión Catastral" (tap)="abrirCatastro()"></Button>
+
+<Button text="CONSULTA EN LINEA"
+    backgroundColor="#1565C0"
+    color="white"
+    [nsRouterLink]="['/search']">
+</Button>
+<Button text="CONFIGURACION"
+    backgroundColor="#1565C0"
+    color="white"
+    [nsRouterLink]="['/settings']">
+</Button>
+<Button text="&#9733; FAVORITOS"
+    backgroundColor="#E6A817"
+    color="white"
+    [nsRouterLink]="['/featured']">
+</Button>
+
+<Label text="PARCELAS EN REVISION"
+    backgroundColor="#1565C0"
+    color="white"
+    fontSize="17"
+    fontWeight="bold"
+    textAlignment="center"
+    padding="12"
+    marginTop="15">
+</Label>
+
+<StackLayout
+    *ngFor="let parcela of parcelasEnRevision$ | async"
+    padding="12"
+    backgroundColor="#EDF4FA"
+    marginTop="5">
+
+    <Label [text]="parcela.clave"
+        color="#1565C0"
+        fontWeight="bold">
+    </Label>
+
+    <Label [text]="parcela.municipio"></Label>
+
+    <Label [text]="'Area: ' + parcela.area + ' m2'">
+    </Label>
+
 </StackLayout>
 
+  </StackLayout>
+</ScrollView>

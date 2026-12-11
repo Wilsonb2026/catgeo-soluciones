@@ -1,3 +1,4 @@
+import { RouterExtensions } from '@nativescript/angular';
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { Dialogs, isAndroid } from '@nativescript/core';
 import { DatabaseService } from '../services/database.service';
@@ -170,8 +171,19 @@ async buscarPropietarios() {
 
 constructor(
     private cdr: ChangeDetectorRef,
-    private databaseService: DatabaseService
+    private databaseService: DatabaseService,
+    private routerExtensions: RouterExtensions
 ) {}
+abrirDetalleParcela(parcela: any): void {
+    this.routerExtensions.navigate(
+        ['/catastro/detalle'],
+        {
+            queryParams: {
+                parcela: JSON.stringify(parcela)
+            }
+        }
+    );
+}
   titulo = 'Sistema de Gestión Catastral';
   moduloSeleccionado = '';
 busqueda = '';
@@ -530,6 +542,20 @@ async consultarParcelas() {
             message: 'No se pudo realizar la consulta.',
             okButtonText: 'Aceptar'
         });
+    }
+}
+async actualizarListado(args: any): Promise<void> {
+    console.log('GESTO REFRESH DETECTADO');
+    
+    const pullRefresh = args.object;
+
+    try {
+        await this.buscarParcelas();
+        console.log('Listado actualizado correctamente');
+    } catch (error) {
+        console.error('Error al actualizar:', error);
+    } finally {
+        pullRefresh.refreshing = false;
     }
 }
 async buscarParcelas() {
