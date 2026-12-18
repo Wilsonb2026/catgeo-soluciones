@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome Headless 159.0.0.0 (Windows 10)" package="" timestamp="2026-12-18T03:33:06" id="0" hostname="Wilson-BorjasPC" tests="4" errors="0" failures="0" time="0.004">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"/>
+  </properties>
+  <testcase name="Reducer de favoritos de CATGEO conserva el estado para acciones desconocidas" time="0.002" classname="Reducer de favoritos de CATGEO"/>
+  <testcase name="Reducer de favoritos de CATGEO evita duplicados con el mismo ID" time="0" classname="Reducer de favoritos de CATGEO"/>
+  <testcase name="Reducer de favoritos de CATGEO agrega una parcela y conserva el estado anterior" time="0.001" classname="Reducer de favoritos de CATGEO"/>
+  <testcase name="Reducer de favoritos de CATGEO inicia con una lista vacía" time="0.001" classname="Reducer de favoritos de CATGEO"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

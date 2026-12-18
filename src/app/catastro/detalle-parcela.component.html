@@ -108,6 +108,19 @@
 
         </StackLayout>
 
+        <Button *ngIf="parcela.clave_catastral === '0313-07' && !ubicacionMapa"
+            text="VER VÉRTICE 1 EN EL MAPA" [isEnabled]="!cargandoMapa"
+            (tap)="mostrarMapa()"></Button>
+        <MapView *ngIf="ubicacionMapa as punto" height="300"
+            [lat]="punto.lat" [lng]="punto.lng" [zoom]="19"
+            (ready)="agregarMarcador($any($event))"></MapView>
+
+        <Button text="COMPARTIR FICHA" (tap)="compartirFicha()"></Button>
+        <Button text="COMPARTIR LOGO CATGEO" (tap)="compartirLogo()"></Button>
+        <Button text="TOMAR FOTO" [isEnabled]="!tomandoFoto" (tap)="tomarFoto()"></Button>
+        <Image *ngIf="foto" [src]="foto" height="180" stretch="aspectFit"></Image>
+        <Button *ngIf="foto" text="COMPARTIR FOTO" (tap)="compartirFoto()"></Button>
+
         <Button
             text="VOLVER A CONSULTA"
             (tap)="volver()"
